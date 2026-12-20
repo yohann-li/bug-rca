@@ -1,5 +1,7 @@
 # Bug RCA
 
+**English** | [简体中文](README.zh-CN.md)
+
 Bug RCA is a platform-agnostic, evidence-gated root cause analysis engine. It investigates bug reports and defect snapshots against any fixed Git commit, regardless of Git host or issue tracker. Bring reports from GitHub, GitLab, Jira, Linear, Trello, Sentry, the CLI, or a custom workflow.
 
 Unlike ad-hoc coding agent chats that guess causes from mutable working trees or unverified memories, Bug RCA enforces:
