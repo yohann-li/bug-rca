@@ -7,7 +7,7 @@ Unlike ad-hoc coding agent chats that guess causes from mutable working trees or
 - **Symptom-vs-control reproduction**: isolates failing inputs against valid controls in Node `--permission`, offline Docker sandboxes, or local reproduction receipts, separating verified observations from unverified hypotheses.
 - **Auditable ACP Replay & blind evaluation**: captures session/turn/tool-category bundles for the acpx Replay Viewer (`archiveRoot/replay/`) and ships a strict blind-evaluation harness ([Blind evaluations](cases/blind-evals/README.md)).
 
-[Sample evidence-gated RCA report (public `bytes.js#51`)](examples/github-issue-bytes-51.md#sample-issue-reply) · [Local CLI](#1-local-cli-with-docker) · [Tracker & CI Integrations](docs/integrations.md) · [GitHub Actions `/rca`](github-action/README.md#quickstart) · [Blind Evaluations](cases/blind-evals/README.md) · [Replay Viewer](#acpx-replay-viewer)
+[Design Philosophy](docs/design-philosophy.md) ([中文](docs/design-philosophy.zh-CN.md)) · [Sample evidence-gated RCA report (public `bytes.js#51`)](examples/github-issue-bytes-51.md#sample-issue-reply) · [Local CLI](#1-local-cli-with-docker) · [Tracker & CI Integrations](docs/integrations.md) · [GitHub Actions `/rca`](github-action/README.md#quickstart) · [Blind Evaluations](cases/blind-evals/README.md) · [Replay Viewer](#acpx-replay-viewer)
 
 ## Architecture
 
