@@ -1,0 +1,16 @@
+{
+  "serialNumber": "ARRAYMOVE-12",
+  "sourceUrl": "https://github.com/sindresorhus/array-move/issues/12",
+  "subject": "Moving from an out-of-range index can insert undefined",
+  "repoKey": "array-move",
+  "baseSha": "f3645e5b3ac7ad1d8fe42d380365a4c58c0b66b4",
+  "description": "For [1, 2, 3, 4, 5], moving the item at index 6 to index 0 reportedly returns [undefined, 1, 2, 3, 4, 5]. The reporter preferred leaving the list intact and asked for the out-of-range behavior to be documented and tested.",
+  "executionPolicy": {
+    "enforcement": "recorded",
+    "maxCheckMs": 30000,
+    "constraints": [
+      "Use the pinned source and existing sandbox tools to write and run verification programs in this run's evidence directory.",
+      "Keep investigation and verification offline and use only existing dependencies."
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "bug-rca",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "workspaces": [
+    "packages/core"
+  ],
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test:core && npm run test:action && node --test --test-skip-pattern=linux-only scripts/verify-clean.test.cjs packages/core/test/package-import.test.cjs cases/guidance-evals/grade.test.cjs cases/blind-evals/cli.test.cjs",
+    "test:action": "node --test --test-skip-pattern=linux-only github-action/src/action.test.mjs github-action/src/investigation.test.mjs",
+    "verify": "npm run build && npm run lint && npm test",
+    "verify:docker": "npm run build && node --test packages/core/test/docker-smoke.test.cjs",
+    "test:sandbox": "node --test sandbox/bug-rca/image/prepare-repo.test.mjs",
+    "verify:core": "npm run build --workspace @bug-rca/core && npm run lint --workspace @bug-rca/core && npm run test:core",
+    "verify:clean": "node scripts/verify-clean.cjs",
+    "eval:guidance": "node cases/guidance-evals/cli.cjs",
+    "eval:blind": "node cases/blind-evals/cli.cjs",
+    "rca": "node packages/core/dist/cli.js",
+    "test:core": "npm test --workspace @bug-rca/core -- --testNamePattern=\"^(?!.*linux-only)\"",
+    "verify:linux": "npm test --workspace @bug-rca/core -- --testNamePattern=linux-only && node --test --test-name-pattern=linux-only github-action/src/investigation.test.mjs cases/blind-evals/cli.test.cjs && npm run test:sandbox"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "repoKey": "dayjs",
+  "version": "5",
+  "reviewedAt": "2026-11-13T10:52:22.519Z",
+  "commits": [
+    "ed9629b5ab2895652111fc854e6081422ed5c010"
+  ],
+  "sources": [
+    "repo:ed9629b5ab2895652111fc854e6081422ed5c010:package.json",
+    "repo:ed9629b5ab2895652111fc854e6081422ed5c010:.travis.yml",
+    "repo:ed9629b5ab2895652111fc854e6081422ed5c010:babel.config.js",
+    "test-plans/minimal-dst.cjs"
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "3e86f43a1d90442157a0fc2a439797582d6f807a95b96c3331637f455d30b422"
+    },
+    {
+      "path": "references/testing.md",
+      "sha256": "95878e5fce517dbf8e63e37039cc6f01e68c3639cc8e122ef550f4907aafafc8"
+    }
+  ]
+}

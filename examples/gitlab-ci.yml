@@ -1,0 +1,55 @@
+# Trusted Linux shell runner with Node.js 24, Git, Docker, bug-rca on PATH,
+# a sandbox image and agent authentication. Replace the sample ticket below.
+stages: [investigate, publish]
+
+investigate:
+  stage: investigate
+  variables:
+    GIT_DEPTH: "0"
+  script:
+    # Keep tracker write credentials out of this job.
+    - test "$(git rev-parse HEAD)" = "$CI_COMMIT_SHA"
+    - bug-rca doctor
+    - mkdir rca-output
+    - |
+      cat > rca-output/issue.txt <<'REPORT'
+      List shows stale value after save
+      Edit and save a record, then return to the list. It still shows the old value.
+      REPORT
+    - bug-rca run --issue-file rca-output/issue.txt --serial BUG-17 --archive rca-output/runs --json > rca-output/run.json
+    - |
+      node <<'NODE'
+      const fs = require('node:fs')
+      const run = JSON.parse(fs.readFileSync('rca-output/run.json', 'utf8'))
+      if (run.status !== 'success' || run.repository.baseSha !== process.env.CI_COMMIT_SHA) {
+        throw new Error('Unexpected run status or revision')
+      }
+      // Export only a receipt. Keep the report, patch and raw evidence private.
+      const receipt = { id: run.id, bugId: run.bugId, baseSha: run.repository.baseSha, status: run.status }
+      fs.writeFileSync('rca-output/receipt.json', JSON.stringify(receipt))
+      NODE
+    - cd rca-output && sha256sum receipt.json > receipt.sha256
+  artifacts:
+    expire_in: 1 day
+    paths:
+      - rca-output/receipt.json
+      - rca-output/receipt.sha256
+
+publish:
+  stage: publish
+  needs:
+    - job: investigate
+      artifacts: true
+  variables:
+    GIT_STRATEGY: empty
+  script:
+    - cd rca-output
+    - sha256sum --check receipt.sha256
+    - |
+      node <<'NODE'
+      const receipt = JSON.parse(require('node:fs').readFileSync('receipt.json', 'utf8'))
+      if (receipt.baseSha !== process.env.CI_COMMIT_SHA || receipt.status !== 'success') {
+        throw new Error('Unexpected receipt')
+      }
+      console.log('Receipt checked. Findings require review. No comment posted.')
+      NODE

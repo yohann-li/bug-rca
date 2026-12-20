@@ -1,0 +1,13 @@
+node_modules/
+**/dist/
+**/dist-app/
+**/coverage/
+logs/
+rca-workspaces/
+artifacts/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.codegraph/
+gitcode/

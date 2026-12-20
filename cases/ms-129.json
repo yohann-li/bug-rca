@@ -1,0 +1,17 @@
+{
+  "serialNumber": "MS-129",
+  "sourceUrl": "https://github.com/vercel/ms/issues/129",
+  "subject": "Delays longer than 24 days end immediately when used with setTimeout",
+  "repoKey": "ms",
+  "baseSha": "7920885eb232fbe7a5efdab956d3e7c507c92ddf",
+  "description": "The public report dated 2020-04-12 describes a Discord bot that parses delays with ms and passes the result to Node.js setTimeout. The reporter says 10s and 7d worked, while delays longer than 24 days ended immediately, as if reset to zero. The reporter wanted to support 1y or use -1 to keep a timer from expiring. The post did not supply the exact ms or Node.js version, host platform, original triggering input, or complete bot source.\nThis run pins ms 2.1.2 (7920885eb232fbe7a5efdab956d3e7c507c92ddf) as the investigation baseline and uses only the Node.js 24 runtime already present in the sandbox. The reporter's version and the equivalence of the two environments remain unverified.\nCheck the pinned revision's public contract, then record the results of ms(input) alone and in combination with native setTimeout. Use only the strings '10s', '7d', '24d', '25d', '1y', and '-1'. Observe each combined call for at most 250 ms, record whether it fired and any warnings or errors, and clear all timers afterward. Leave expiration over the actual day- or year-long intervals unverified. The original Discord bot is unavailable. Record its workflow as not run.\nUse only the pinned source, existing files, the installed Node.js 24 runtime, and its built-in modules. Write verification scripts in this run's evidence directory and keep the pinned source intact. Do not install new dependencies or other Node.js or ms versions, fetch issue comments, fix pull requests, release history, or external documentation, read Node.js internals, or broaden the scope to Discord integration, browsers, other timer APIs, time zones, or locales. If development test tools are unavailable, record why the original tests were not run. A standalone script may check the listed inputs.\nDetermine whether the symptom occurs, whether it is a code defect in this library, and which layer can be verified. Provide evidence, scope, gaps, and next steps. Analyze verification escapes only for confirmed code defects. Establish the existence of a library defect from evidence. The native entry session decides how to divide the work and how many sessions to use.",
+  "executionPolicy": {
+    "enforcement": "recorded",
+    "maxCheckMs": 30000,
+    "constraints": [
+      "Keep the pinned source read-only, investigate and verify offline, and use only existing dependencies. Leave any unavailable part of the original environment unverified.",
+      "Use only the input strings 10s, 7d, 24d, 25d, 1y, and -1.",
+      "Observe each combined call for at most 250 ms. Clear the timers afterward and leave long-term expiration unverified."
+    ]
+  }
+}

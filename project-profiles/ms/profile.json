@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "repoKey": "ms",
+  "version": "2",
+  "reviewedAt": "2026-11-12T08:00:35.705Z",
+  "commits": [
+    "7920885eb232fbe7a5efdab956d3e7c507c92ddf"
+  ],
+  "sources": [
+    "repo:7920885eb232fbe7a5efdab956d3e7c507c92ddf:package.json",
+    "repo:7920885eb232fbe7a5efdab956d3e7c507c92ddf:readme.md",
+    "repo:7920885eb232fbe7a5efdab956d3e7c507c92ddf:tests.js",
+    "repo:7920885eb232fbe7a5efdab956d3e7c507c92ddf:.travis.yml"
+  ],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "87d424aa2b4a6a410fd8650f1fc3fbeab0e73c5f85a4c50a4393fb4e699e2767"
+    },
+    {
+      "path": "references/testing.md",
+      "sha256": "bd1704f4a9a02a70dbd762ef956d45d7c11f9fb8b2b5d0b3c6f10e2bd6cd07f9"
+    }
+  ]
+}

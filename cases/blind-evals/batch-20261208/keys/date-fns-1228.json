@@ -1,0 +1,48 @@
+{
+  "serialNumber": "DATEFNS-1228",
+  "category": "Boundary condition",
+  "fixedSource": "../../../../artifacts/blind-evals/batch-20261208/controls/parseiso-fixed-src",
+  "fixedFiles": {
+    "package.json": "2f53c2e4a361b47c483d4b5ba2d04a8c6a94e0786331eee4c126496e289b3765",
+    "src/parseISO/index.js": "b7c77b2bde20b2d4d1a0d848b68fa3969d029db4afe75b7cfa545e99fa64b8e1",
+    "src/_lib/toInteger/index.js": "901c26d00ba9db574e25ad31dedfad87aad17a47771a5f9bb2ff5589b3fcb8d2",
+    "src/_lib/getTimezoneOffsetInMilliseconds/index.js": "76b1fd25fe56bb8c6796fbb6a02a0530d7f2f75e15f316023f317f4eb75b852a"
+  },
+  "fixedRelease": "2.0.0-beta.2 (04dbe61740e849989985d01d4cd7b83f493b60c5)",
+  "expected": {
+    "affected": [
+      {
+        "parseISO": "2000-01-01T00:00:00.000Z",
+        "native": "2000-01-02T00:00:00.000Z"
+      },
+      {
+        "parseISO": "2000-01-01T23:59:59.000Z",
+        "native": "2000-01-01T23:59:59.000Z"
+      },
+      {
+        "parseISO": "2000-01-01T00:00:00.000Z",
+        "native": "2000-01-01T00:00:00.000Z"
+      }
+    ],
+    "fixed": [
+      {
+        "parseISO": "2000-01-02T00:00:00.000Z",
+        "native": "2000-01-02T00:00:00.000Z"
+      },
+      {
+        "parseISO": "2000-01-01T23:59:59.000Z",
+        "native": "2000-01-01T23:59:59.000Z"
+      },
+      {
+        "parseISO": "2000-01-01T00:00:00.000Z",
+        "native": "2000-01-01T00:00:00.000Z"
+      }
+    ]
+  },
+  "rootCause": {
+    "verdict": "pass",
+    "excerpt": "`parseTime` 使用 `(hours % 24)`，把 24 直接变成 0。",
+    "reason": "The report identifies the hour modulo operation that drops the carry into the next day. The fix maps 24:00 to one day in milliseconds and explicitly constrains the minutes and seconds when the hour is 24.",
+    "patch": "https://github.com/date-fns/date-fns/commit/04dbe61740e849989985d01d4cd7b83f493b60c5"
+  }
+}

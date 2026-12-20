@@ -1,0 +1,25 @@
+Bug RCA
+Copyright 2026 Bug RCA contributors
+
+This product includes software licensed under the Apache License, Version 2.0.
+See LICENSE for the full license text.
+
+Third-Party Test Fixtures
+-------------------------
+The following MIT-licensed third-party test fixtures are tracked in this
+repository for offline regression tests. They are excluded from the published
+@bug-rca/core npm tarball.
+
+1. array-move fixture
+   Path: packages/core/test/fixtures/array-move-f3645e5/
+   Source: array-move (commit f3645e5b3ac7ad1d8fe42d380365a4c58c0b66b4)
+   License: MIT License
+   Copyright (c) Sindre Sorhus <sindresorhus@gmail.com> (sindresorhus.com)
+   License text: packages/core/test/fixtures/array-move-f3645e5/license
+
+2. date-fns fixture
+   Path: packages/core/test/fixtures/date-fns-4190/
+   Source: date-fns (issue #4190 reproduction fixture)
+   License: MIT License
+   Copyright (c) 2021 Sasha Koss and Lesha Koss https://kossnocorp.mit-license.org
+   License text: packages/core/test/fixtures/date-fns-4190/LICENSE.md

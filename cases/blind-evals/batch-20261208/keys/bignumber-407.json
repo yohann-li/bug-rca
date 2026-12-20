@@ -1,0 +1,27 @@
+{
+  "serialNumber": "BIGNUMBER-407",
+  "category": "Formatting",
+  "fixedSource": "../../../../artifacts/blind-evals/batch-20261208/controls/bignumber-fixed",
+  "fixedCommit": "604bb2f24acc9b7a8d16b33b2f9923336d6333d5",
+  "fixedRelease": "11.1.4",
+  "expected": {
+    "affected": [
+      "100000.00.00",
+      "1234.50.50",
+      "-9.90.90",
+      "100,000.00"
+    ],
+    "fixed": [
+      "100000.00",
+      "1234.50",
+      "-9.90",
+      "100,000.00"
+    ]
+  },
+  "rootCause": {
+    "verdict": "pass",
+    "excerpt": "`groupSize=0` 跳过该分支，`str` 仍为完整的 `100000.00`。",
+    "reason": "The report identifies that disabling integer grouping leaves the fraction in the string, and the decimal branch then appends it again. The fix resets str to intPart in the ungrouped branch.",
+    "patch": "https://github.com/MikeMcl/bignumber.js/pull/408/files"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "bugSnapshot": {
+    "bugId": "https://github.com/date-fns/date-fns/issues/1750",
+    "serialNumber": "DATEFNS-1750",
+    "subject": "differenceInDays and differenceInWeeks undercount across spring DST",
+    "descriptionText": "In date-fns 2.12.0 the reporter starts at new Date(2014, 2, 1) in a timezone with a spring DST transition. differenceInDays(addDays(start, 28), start) produced 27 instead of 28. differenceInWeeks(addWeeks(start, 4), start) produced 3 instead of 4. Hours and months are controls, and the approved probe compares America/New_York with UTC."
+  },
+  "repository": {
+    "repoKey": "date-fns",
+    "gitUrl": "https://github.com/date-fns/date-fns.git",
+    "branch": "master",
+    "baseSha": "5cb8c712f79e61f4a14e38f0ee649269ace9d153"
+  },
+  "source": "../../../../artifacts/blind-evals/batch-20261208/inputs/dst-source",
+  "probe": "date-fns-1750.cjs",
+  "files": [
+    "src/differenceInDays/index.js",
+    "src/differenceInDays/test.js",
+    "src/differenceInWeeks/index.js",
+    "src/addDays/index.js",
+    "src/addWeeks/index.js",
+    "package.json"
+  ],
+  "mounts": {
+    "pkg": "../../../../artifacts/blind-evals/batch-20261208/inputs/dst-npm/package"
+  }
+}

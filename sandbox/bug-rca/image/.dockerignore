@@ -1,0 +1,13 @@
+*
+!Dockerfile
+!playwright-mcp.json
+!entrypoint.sh
+!prepare-repo.sh
+!acpx/
+acpx/*
+!acpx/package.json
+!acpx/package-lock.json
+!repos/
+repos/*
+!repos/*.setup.sh
+!repos/.gitkeep

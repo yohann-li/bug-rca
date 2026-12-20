@@ -1,0 +1,23 @@
+{
+  "bugSnapshot": {
+    "bugId": "https://github.com/date-fns/date-fns/issues/1228",
+    "serialNumber": "DATEFNS-1228",
+    "subject": "parseISO assigns 24:00:00.0 to the wrong date",
+    "descriptionText": "With date-fns 2.0.0-beta.1 parseISO('2000-01-01T24:00:00.0') was reported to produce midnight on Jan 1 instead of Jan 2. The reporter clarified the API is parseISO, and the comparison with the JavaScript Date constructor produces Jan 2. The approved probe normalizes the host timezone to UTC and includes two nearby times."
+  },
+  "repository": {
+    "repoKey": "date-fns",
+    "gitUrl": "https://github.com/date-fns/date-fns.git",
+    "branch": "master",
+    "baseSha": "30db4c1feffafd49e65fddb4c2011ba7abf15995"
+  },
+  "source": "../../../../artifacts/blind-evals/batch-20261208/inputs/parseiso-source",
+  "probe": "date-fns-1228.cjs",
+  "files": [
+    "src/parseISO/index.js",
+    "src/parseISO/test.js",
+    "src/_lib/toInteger/index.js",
+    "src/_lib/getTimezoneOffsetInMilliseconds/index.js",
+    "package.json"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "bug-rca-acpx-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@agentclientprotocol/sdk": "latest",
+    "@modelcontextprotocol/sdk": "latest",
+    "acpx": "latest"
+  }
+}

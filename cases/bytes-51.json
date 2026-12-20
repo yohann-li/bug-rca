@@ -1,0 +1,16 @@
+{
+  "serialNumber": "BYTES-51",
+  "sourceUrl": "https://github.com/visionmedia/bytes.js/issues/51",
+  "subject": "Thousands separator appears inside the fractional digits",
+  "repoKey": "bytes",
+  "baseSha": "1d09eb71cc2f8488c03f730178f512d11846b14f",
+  "description": "Formatting 10241456 bytes with a comma thousands separator reportedly produced 10,001.4,219 KB instead of 10,001.4219 KB. The sample sets four decimal places, disables fixed decimals, and uses a space before the unit. It requests GB while the reported output is in KB. Check each unit explicitly at the pinned revision.",
+  "executionPolicy": {
+    "enforcement": "recorded",
+    "maxCheckMs": 30000,
+    "constraints": [
+      "Use the pinned source and existing sandbox tools to write and run verification programs in this run's evidence directory.",
+      "Keep investigation and verification offline and use only existing dependencies."
+    ]
+  }
+}

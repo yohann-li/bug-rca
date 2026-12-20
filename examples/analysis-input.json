@@ -1,0 +1,19 @@
+{
+  "bugSnapshot": {
+    "bugId": "example-issue-17",
+    "serialNumber": "BUG-17",
+    "subject": "List shows stale value after save",
+    "descriptionText": "Edit and save a record, then return to the list view and observe the displayed value."
+  },
+  "repository": {
+    "repoKey": "sample-app",
+    "gitUrl": "https://example.invalid/team/sample-app.git",
+    "branch": "main",
+    "baseSha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "executionPolicy": {
+    "enforcement": "recorded",
+    "maxCheckMs": 30000,
+    "constraints": []
+  }
+}

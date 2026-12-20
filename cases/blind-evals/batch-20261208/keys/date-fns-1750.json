@@ -1,0 +1,52 @@
+{
+  "serialNumber": "DATEFNS-1750",
+  "category": "Runtime environment",
+  "fixedMounts": {
+    "pkg": "../../../../artifacts/blind-evals/batch-20261208/controls/dst-fixed/package"
+  },
+  "fixedFiles": {
+    "pkg/package.json": "f41375c4a45b7e271d74f1604fa579ca910c8cb0f911a1142dfdcee43b139986",
+    "pkg/differenceInDays/index.js": "f601679ed55fdc53be70c01804c4f98867fe8da6b117f13b1430c9f9b8c9b497"
+  },
+  "fixedRelease": "2.14.0",
+  "expected": {
+    "affected": {
+      "America/New_York": {
+        "days": 27,
+        "weeks": 3,
+        "hours": 672,
+        "months": 1,
+        "elapsedHoursForCalendarDays": 671
+      },
+      "UTC": {
+        "days": 28,
+        "weeks": 4,
+        "hours": 672,
+        "months": 1,
+        "elapsedHoursForCalendarDays": 672
+      }
+    },
+    "fixed": {
+      "America/New_York": {
+        "days": 28,
+        "weeks": 4,
+        "hours": 672,
+        "months": 1,
+        "elapsedHoursForCalendarDays": 671
+      },
+      "UTC": {
+        "days": 28,
+        "weeks": 4,
+        "hours": 672,
+        "months": 1,
+        "elapsedHoursForCalendarDays": 672
+      }
+    }
+  },
+  "rootCause": {
+    "verdict": "partial",
+    "excerpt": "`differenceInDays` 第 46–50 行用时间戳差除以固定的 `86400000`，再向零取整：",
+    "reason": "The report correctly derives the source mechanism and its effect on week counts. It classifies restoring local calendar semantics as a requirement change and leaves the 2.12.0 regression unclassified. Upstream fixed it as a daylight saving time regression and restored 28 days and 4 weeks in the release. The blind investigation did not have an earlier-version control, so the report reasonably limited its claims to the available evidence.",
+    "patch": "https://github.com/date-fns/date-fns/pull/1754/files"
+  }
+}

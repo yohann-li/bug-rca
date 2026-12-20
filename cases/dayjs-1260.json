@@ -1,0 +1,94 @@
+{
+  "serialNumber": "DAYJS-1260",
+  "sourceUrl": "https://github.com/iamkun/dayjs/issues/1260",
+  "subject": "Time zone conversion returns unexpected offsets during daylight saving time",
+  "repoKey": "dayjs",
+  "baseSha": "ed9629b5ab2895652111fc854e6081422ed5c010",
+  "description": "Historical open-source case pinned to Day.js v1.9.6. The original report used Windows 10, Node.js 12.8.3, and a GMT+00:00 host. This sandbox uses Node.js 24. Record the runtime difference and leave historical behavior unresolved if the symptom does not reproduce.\nTo reproduce, load Day.js and its utc and timezone plugins, then call dayjs.extend(utc) and dayjs.extend(timezone) in that order. Set when = '2020-07-30T12:00:00+00:00' and run dayjs(when).tz('Europe/London').format('HH:mm Z') and dayjs(when).tz('America/New_York').format('HH:mm Z').\nThe report observed 12:00 +00:00 for London and 08:00 -05:00 for New York.\nThe expected outputs were 13:00 +01:00 for London and 08:00 -04:00 for New York. Check the pinned revision with host TZ=UTC and TZ=Europe/London before deciding whether the historical runtime is a prerequisite. Provide actual execution evidence, the call chain, and a regression verification plan.\nUse the prepared Node.js 24 runtime, pinned source, and existing dependencies for this run. Run the minimal reproduction under TZ=UTC and TZ=Europe/London, inspect the relevant implementation and existing test coverage, and summarize the results. Do not download or install another Node.js version, fetch issue comments, fix pull requests, or release history, or broaden the checks to other time zones, locales, or unrelated APIs. Record the original Windows and Node.js 12 environment as unverified and do not assume the reported version was a typo. Deliver conclusions, evidence, and open questions within the available scope without waiting for another environment. The native entry session decides how to divide and schedule work.",
+  "executionPolicy": {
+    "enforcement": "recorded",
+    "maxCheckMs": 30000,
+    "constraints": [
+      "Keep the pinned source read-only, investigate and verify offline, and use only existing dependencies. Leave any unavailable part of the original environment unverified."
+    ],
+    "testSelection": {
+      "allowed": {
+        "hostTZ": [
+          "UTC",
+          "Europe/London"
+        ],
+        "targetTZ": [
+          "Europe/London",
+          "America/New_York"
+        ],
+        "input": [
+          "2020-07-30T12:00:00+00:00"
+        ],
+        "api": [
+          "utc+timezone.extend",
+          "dayjs(input).tz(targetTZ).format(HH:mm Z)"
+        ]
+      },
+      "plans": [
+        {
+          "id": "dayjs1260-minimal",
+          "repoKey": "dayjs",
+          "baseSha": "ed9629b5ab2895652111fc854e6081422ed5c010",
+          "coverage": {
+            "hostTZ": [
+              "UTC",
+              "Europe/London"
+            ],
+            "targetTZ": [
+              "Europe/London",
+              "America/New_York"
+            ],
+            "input": [
+              "2020-07-30T12:00:00+00:00"
+            ],
+            "api": [
+              "utc+timezone.extend",
+              "dayjs(input).tz(targetTZ).format(HH:mm Z)"
+            ]
+          },
+          "files": [
+            {
+              "file": "src/index.js",
+              "sha256": "0a70992ab58c79f69db8fe27ebb958db9995ddc65b55950d291c578a7253d425"
+            },
+            {
+              "file": "src/constant.js",
+              "sha256": "661683d3b1617f99bd91d90dc2941bb42811109a6be70563c5aa66e06d74adbd"
+            },
+            {
+              "file": "src/utils.js",
+              "sha256": "db007ceb423a597821dc3c002ea2f8642fe12e51b6481c77f5fa4ee3bfb602b0"
+            },
+            {
+              "file": "src/locale/en.js",
+              "sha256": "c4a1e1b6ca0cd8edb7980c39e8257f5c5d96e60da80115f6cc09659a0548b276"
+            },
+            {
+              "file": "src/plugin/utc/index.js",
+              "sha256": "faedefd69fd0575c413c0802fcb6da1f1d6f72036c3e24bad8ba01965a727589"
+            },
+            {
+              "file": "src/plugin/timezone/index.js",
+              "sha256": "95d2f2450f48a8b8d4954545bc14929e513a6e1ac5b3e390f3748f10e0aa7b82"
+            },
+            {
+              "file": "package.json",
+              "sha256": "0994d3e61ba01b61865c55ac1ced6984d8fe60659126320b0b2e91b47fc7f218"
+            },
+            {
+              "file": "test/plugin/timezone.test.js",
+              "sha256": "9ce220a6372d7551f964fb269505c0c258838340ef08f58024342659de667a40"
+            }
+          ],
+          "script": "// Operator-reviewed minimal selection. The case embeds a hash-bound snapshot.\n// Expectations are the conversion contract; no root-cause conclusion is supplied.\nconst path = require('node:path');\nconst assert = require('node:assert/strict');\nconst failures = [];\nconst expected = {'Europe/London':'13:00 +01:00','America/New_York':'08:00 -04:00'};\nconst Module = require('node:module');\nconst root = process.argv[2];\nconst sourcePrefix = path.join(root, 'src') + path.sep;\nconst babel = require(path.join(root, 'node_modules/@babel/core'));\nconst commonjs = require.resolve(path.join(root, 'node_modules/@babel/plugin-transform-modules-commonjs'));\nconst original = Module._extensions['.js'];\nModule._extensions['.js'] = (module, file) => {\n  if (file.startsWith(sourcePrefix)) {\n    const result = babel.transformFileSync(file, {\n      babelrc: false,\n      configFile: false,\n      plugins: [commonjs],\n    });\n    module._compile(result.code, file);\n  } else original(module, file);\n};\nconst input = '2020-07-30T12:00:00+00:00';\nfor (const hostTZ of ['UTC', 'Europe/London']) {\n  process.env.TZ = hostTZ;\n  for (const file of Object.keys(require.cache)) {\n    if (file.startsWith(sourcePrefix)) delete require.cache[file];\n  }\n  const dayjs = require(path.join(root, 'src/index.js')).default;\n  dayjs.extend(require(path.join(root, 'src/plugin/utc/index.js')).default);\n  dayjs.extend(require(path.join(root, 'src/plugin/timezone/index.js')).default);\n  const outputs = ['Europe/London', 'America/New_York'].map(targetTZ => ({\n    targetTZ,\n    output: dayjs(input).tz(targetTZ).format('HH:mm Z'),\n  }));\n  for (const result of outputs) {\n    result.expected = expected[result.targetTZ];\n    result.passed = result.output === result.expected;\n    if (!result.passed) failures.push({hostTZ,...result});\n  }\n  console.log(JSON.stringify({\n    node: process.version,\n    hostTZ,\n    observedHostTZ: Intl.DateTimeFormat().resolvedOptions().timeZone,\n    input,\n    outputs,\n  }));\n}\n\nassert.equal(failures.length, 0, JSON.stringify({reproductionFailures:failures}));\n",
+          "scriptSha256": "0bf61ef78abeb383b8949155a4507a454d311fd3bf2770d38ba54ffaa2d21790"
+        }
+      ]
+    }
+  }
+}

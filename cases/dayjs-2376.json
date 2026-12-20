@@ -1,0 +1,16 @@
+{
+  "serialNumber": "DAYJS-2376",
+  "sourceUrl": "https://github.com/iamkun/dayjs/issues/2376",
+  "subject": "Duration.toISOString() can emit extra digits for fractional seconds",
+  "repoKey": "dayjs",
+  "baseSha": "5f3f8786c796cd432fe6bcb6966a810daea89203",
+  "description": "A follow-up to Day.js issue #2366 reports that serializing a duration of 2812 milliseconds still produces PT2.8120000000000003S. The expected ISO string is PT2.812S. The report points to rounding when fractional and whole seconds are combined. Verify that explanation at the pinned revision.",
+  "executionPolicy": {
+    "enforcement": "recorded",
+    "maxCheckMs": 30000,
+    "constraints": [
+      "Use the pinned source and existing sandbox tools to write and run verification programs in this run's evidence directory.",
+      "Keep investigation and verification offline and use only existing dependencies."
+    ]
+  }
+}
