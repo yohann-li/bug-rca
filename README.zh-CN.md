@@ -9,7 +9,7 @@ Bug RCA 是一个平台无关、以**证据门控（Evidence-gated）**为核心
 - **症状 vs 对照组复现**：在 Node `--permission`、离线 Docker 沙箱或本地复现回执中，将故障输入与有效对照组隔离验证，严格区分已验证观察与未验证假设。
 - **可审计的 ACP 回放与盲测评估**：捕获会话/轮次/工具类别回放包供 acpx Replay Viewer（`archiveRoot/replay/`）查看，并内置严格的盲测评估框架（[盲测评估](cases/blind-evals/README.md)）。
 
-[设计思想](docs/design-philosophy.zh-CN.md)（[English](docs/design-philosophy.md)） · [公开案例报告（`bytes.js#51`）](examples/github-issue-bytes-51.md#sample-issue-reply) · [本地 CLI](#1-本地-cli-与-docker) · [Issue 平台与 CI 集成](docs/integrations.md) · [GitHub Actions `/rca`](github-action/README.md#quickstart) · [盲测评估](cases/blind-evals/README.md) · [Replay Viewer](#acpx-replay-viewer)
+[设计思想](docs/design-philosophy.zh-CN.md)（[English](docs/design-philosophy.md)） · [实战教程与组队学习](docs/tutorial/README.md) · [公开案例报告（`bytes.js#51`）](examples/github-issue-bytes-51.md#sample-issue-reply) · [本地 CLI](#1-本地-cli-与-docker) · [Issue 平台与 CI 集成](docs/integrations.md) · [GitHub Actions `/rca`](github-action/README.md#quickstart) · [盲测评估](cases/blind-evals/README.md) · [Replay Viewer](#acpx-replay-viewer)
 
 ## 架构概览
 
@@ -26,6 +26,12 @@ flowchart LR
     Gate --> Archive
     Gate --> Publish
 ```
+
+## 项目受众
+
+- **面向人群**：希望构建或落地可靠 AI Coding Agent / 排查 Agent 的开发者与学习者；关注自动化根因分析、测试验证与 CI/CD 最小权限隔离的后端、全栈、SRE 与 QA 工程师。
+- **项目收获**：既可直接获得一套平台无关、可运行的证据门控 Bug RCA 引擎（`@bug-rca/core`、本地 CLI 与 GitHub Actions `/rca` 参考实现），也可通过配套的[六章实战教程](docs/tutorial/README.md)系统掌握多会话拆分、SHA-256 证据门控、三轴复现验证、沙箱隔离与盲测评估方法。
+- **前置能力要求**：熟悉 Git 基础操作（Commit SHA、Diff、分支）与 Node.js 24 基础使用即可完成离线验证与第 1–3 章实验；Docker 与 GitHub Actions 经验为容器化与 CI 集成的可选前提。
 
 ## 选择运行方式
 
@@ -163,7 +169,43 @@ npm run verify
 | [examples](examples/) | 核心库调用示例、输入模板与公开案例 |
 | [cases](cases/) | 历史验收案例与离线复核资产 |
 | [project-profiles](project-profiles/) | 调用方显式提供的可选项目配置档案 |
-| [docs](docs/) | 集成、工作流与运维文档 |
+| [docs](docs/) | 集成、工作流、运维文档与[实战教程](docs/tutorial/README.md) |
+
+## 教程与组队学习目录
+
+配套实战教程与 2 周组队学习路线请见 [Bug RCA 实战教程与组队学习指南](docs/tutorial/README.md)：
+
+| 章节 | 主题 | 状态 |
+| --- | --- | --- |
+| [第 1 章](docs/tutorial/chapter1/README.md) | 为什么需要证据门控的 Bug RCA（痛点、架构全景与离线体验） | ✅ |
+| [第 2 章](docs/tutorial/chapter2/README.md) | 多会话角色拆分与提示词契约设计（六角色协作与确定性收口） | ✅ |
+| [第 3 章](docs/tutorial/chapter3/README.md) | 锁定 Commit、SHA-256 证据门控与三轴复现验证 | ✅ |
+| [第 4 章](docs/tutorial/chapter4/README.md) | 安全沙箱、最小权限隔离与双阶段发布实践 | ✅ |
+| [第 5 章](docs/tutorial/chapter5/README.md) | ACP 回放审计与严格盲测评估体系 | 🚧 |
+| [第 6 章](docs/tutorial/chapter6/README.md) | 真实仓库接入、自定义项目档案与综合实战 | 🚧 |
+
+在线文档站（VitePress / GitHub Pages，独立隔离不改动根 `package-lock.json`）与毕业 PDF 导出方案参见：[在线文档站部署指南](docs/tutorial/site-setup.md)。
+
+## 贡献者名单
+
+| 姓名 | 职责 | 联系方式 | 简介 |
+| --- | --- | --- | --- |
+| [yohann-li](https://github.com/yohann-li) | 项目负责人 | `halloling@163.com` · [GitHub Issues](https://github.com/yohann-li/bug-rca/issues) | Bug RCA 发起人与维护者 |
+
+## 参与贡献
+
+提交改动前请先阅读[《Bug RCA 贡献指南》](CONTRIBUTING.zh-CN.md)（[English](CONTRIBUTING.md)）。
+
+- 如果你发现了问题或有改进建议，欢迎通过 [GitHub Issues](https://github.com/yohann-li/bug-rca/issues) 反馈；如果提交后长时间没有人回复，可以联系 [Datawhale 保姆团队](https://github.com/datawhalechina/DOPMC/blob/main/OP.md)协助跟进。
+- 如果你想参与代码、文档、教程或评估案例贡献，欢迎在通过 `npm run verify` 后提交 Pull Request。
+- 如果你对 Datawhale 感兴趣并希望发起新项目，请参考 [Datawhale 开源项目指南](https://github.com/datawhalechina/DOPMC/blob/main/GUIDE.md)。
+
+## 关注我们
+
+<div align="center">
+<p>扫描下方二维码关注公众号：Datawhale</p>
+<img src="https://raw.githubusercontent.com/datawhalechina/pumpkin-book/master/res/qrcode.jpeg" width="180" height="180" alt="Datawhale QR Code">
+</div>
 
 ## 开源协议
 

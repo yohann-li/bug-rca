@@ -9,7 +9,7 @@ Unlike ad-hoc coding agent chats that guess causes from mutable working trees or
 - **Symptom-vs-control reproduction**: isolates failing inputs against valid controls in Node `--permission`, offline Docker sandboxes, or local reproduction receipts, separating verified observations from unverified hypotheses.
 - **Auditable ACP Replay & blind evaluation**: captures session/turn/tool-category bundles for the acpx Replay Viewer (`archiveRoot/replay/`) and ships a strict blind-evaluation harness ([Blind evaluations](cases/blind-evals/README.md)).
 
-[Design Philosophy](docs/design-philosophy.md) ([中文](docs/design-philosophy.zh-CN.md)) · [Sample evidence-gated RCA report (public `bytes.js#51`)](examples/github-issue-bytes-51.md#sample-issue-reply) · [Local CLI](#1-local-cli-with-docker) · [Tracker & CI Integrations](docs/integrations.md) · [GitHub Actions `/rca`](github-action/README.md#quickstart) · [Blind Evaluations](cases/blind-evals/README.md) · [Replay Viewer](#acpx-replay-viewer)
+[Design Philosophy](docs/design-philosophy.md) ([中文](docs/design-philosophy.zh-CN.md)) · [Tutorial & Group Study](docs/tutorial/README.md) · [Sample evidence-gated RCA report (public `bytes.js#51`)](examples/github-issue-bytes-51.md#sample-issue-reply) · [Local CLI](#1-local-cli-with-docker) · [Tracker & CI Integrations](docs/integrations.md) · [GitHub Actions `/rca`](github-action/README.md#quickstart) · [Blind Evaluations](cases/blind-evals/README.md) · [Replay Viewer](#acpx-replay-viewer)
 
 ## Architecture
 
@@ -26,6 +26,12 @@ flowchart LR
     Gate --> Archive
     Gate --> Publish
 ```
+
+## Target audience
+
+- **Who it is for**: backend, full-stack, SRE, and QA engineers building or adopting automated root cause analysis, AI Coding Agent developers studying evidence-gated reliability patterns, and open-source learners exploring verifiable multi-session agent workflows.
+- **What you gain**: a runnable, platform-agnostic RCA engine (`@bug-rca/core`, local CLI, and GitHub Actions `/rca` reference), plus a structured [6-chapter practical tutorial](docs/tutorial/README.md) covering pinned-commit citations, orthogonal reproduction states, sandbox isolation, ACP replay auditing, and blind evaluation.
+- **Prerequisites**: basic Git (commit SHAs, diffs, branches) and Node.js 24 familiarity for offline verification and Chapters 1–3. Docker and GitHub Actions knowledge are optional for local/CI sandbox execution.
 
 ## Choose how to run Bug RCA
 
@@ -163,7 +169,43 @@ To refresh the cached acpx dependency snapshot, run `npm update acpx --prefer-on
 | [examples](examples/) | Library calls, sample input, and worked issue |
 | [cases](cases/) | Historical acceptance cases and offline reviews |
 | [project-profiles](project-profiles/) | Optional project profiles supplied by callers |
-| [docs](docs/) | Integration, workflow, and operations documentation |
+| [docs](docs/) | Integration, workflow, operations documentation, and the [tutorial](docs/tutorial/README.md) |
+
+## Tutorial & learning roadmap
+
+For hands-on learning and Datawhale group-study sessions, start with the [Tutorial & Group-Study Guide](docs/tutorial/README.md) (Simplified Chinese):
+
+| Chapter | Topic | Status |
+| --- | --- | --- |
+| [Chapter 1](docs/tutorial/chapter1/README.md) | Why evidence-gated Bug RCA: pitfalls, architecture, and offline walkthrough | ✅ |
+| [Chapter 2](docs/tutorial/chapter2/README.md) | Six-role multi-session prompt design and deterministic report assembly | ✅ |
+| [Chapter 3](docs/tutorial/chapter3/README.md) | Pinned commits, SHA-256 evidence gate, and three-axis reproduction | ✅ |
+| [Chapter 4](docs/tutorial/chapter4/README.md) | Ephemeral Docker sandbox, least-privilege isolation, and two-stage publish | ✅ |
+| [Chapter 5](docs/tutorial/chapter5/README.md) | ACP replay auditing and strict blind evaluation harness | 🚧 |
+| [Chapter 6](docs/tutorial/chapter6/README.md) | Real-repository integration, project profiles, and capstone practice | 🚧 |
+
+See [VitePress / GitHub Pages site setup & PDF export](docs/tutorial/site-setup.md) for the isolated online reading site blueprint (without modifying root `package-lock.json`).
+
+## Contributors
+
+| Name | Role | Contact | Bio |
+| --- | --- | --- | --- |
+| [yohann-li](https://github.com/yohann-li) | Project Lead | `halloling@163.com` · [GitHub Issues](https://github.com/yohann-li/bug-rca/issues) | Creator and maintainer of Bug RCA |
+
+## Contributing
+
+Read the [Contributing Guide](CONTRIBUTING.md) ([简体中文](CONTRIBUTING.zh-CN.md)) before submitting changes.
+
+- Report bugs, documentation gaps, or ideas via [GitHub Issues](https://github.com/yohann-li/bug-rca/issues). If you do not receive a reply, contact the [Datawhale Support Team (保姆团队)](https://github.com/datawhalechina/DOPMC/blob/main/OP.md) for follow-up.
+- Submit improvements via Pull Requests after passing `npm run verify`.
+- To propose a new open-source project in Datawhale, follow the [Datawhale Open-Source Project Guide](https://github.com/datawhalechina/DOPMC/blob/main/GUIDE.md).
+
+## Follow Datawhale
+
+<div align="center">
+<p>Scan the QR code below to follow the official Datawhale WeChat account (扫描下方二维码关注公众号：Datawhale)</p>
+<img src="https://raw.githubusercontent.com/datawhalechina/pumpkin-book/master/res/qrcode.jpeg" width="180" height="180" alt="Datawhale QR Code">
+</div>
 
 ## License
 
